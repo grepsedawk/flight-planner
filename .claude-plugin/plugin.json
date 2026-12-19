@@ -1,0 +1,8 @@
+{
+  "name": "flight-planner",
+  "version": "0.1.0",
+  "description": "Plan complex trips with a durable SQLite flight graph, live browser fare scraping, multi-hop air+ground pathfinding, and itinerary infographics.",
+  "author": { "name": "Ally Piechowski" },
+  "repository": "https://github.com/grepsedawk/flight-planner",
+  "license": "MIT"
+}

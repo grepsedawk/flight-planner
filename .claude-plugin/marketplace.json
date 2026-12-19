@@ -1,0 +1,12 @@
+{
+  "name": "flight-planner",
+  "owner": { "name": "Ally Piechowski" },
+  "description": "Durable flight graph, Google Flights scraper, multi-hop pathfinder, and itinerary infographic skill.",
+  "plugins": [
+    {
+      "name": "flight-planner",
+      "source": "./",
+      "description": "Plan complex trips with SQLite fare caching, live browser scraping, air+ground routing, and visual itinerary summaries."
+    }
+  ]
+}

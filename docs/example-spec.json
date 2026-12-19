@@ -1,0 +1,515 @@
+{
+  "title": "BANGKOK 2-NIGHT GETAWAY",
+  "subtitle": "BKK/DMK -> 7 nearby VOA & visa-free countries (US passport) | Dec 21-27, 2026 | Checked 2026-12-20",
+  "kpis": [
+    {
+      "label": "All-In Winner (Air + Visa)",
+      "value": "$135",
+      "sub": "BKK<->PQC | $0 island exempt | 45h 05m",
+      "accent": true
+    },
+    {
+      "label": "Time Abroad (Phu Quoc)",
+      "value": "42h 25m",
+      "sub": "Dec 24 16:15 to Dec 26 10:40 ICT"
+    },
+    {
+      "label": "48h Trips Solved",
+      "value": "2,655",
+      "sub": "900 OW + 58 RT | 7 countries"
+    }
+  ],
+  "maps": [
+    {
+      "title": "1. Nearby Quick-Entry Destinations",
+      "subtitle": "Green = Visa-Free ($0) | Amber = VOA ($30-$40) | US passport",
+      "width": 736,
+      "height": 350,
+      "bounds": [94.0, 113.5, -10.5, 21.5],
+      "geojson": "scratch/ne_110m_countries.geojson",
+      "highlight_fills": {
+        "Thailand": "#DBEAFE",
+        "Malaysia": "#D1FAE5",
+        "Vietnam": "#D1FAE5",
+        "Philippines": "#D1FAE5",
+        "Cambodia": "#FEF3C7",
+        "Laos": "#FEF3C7",
+        "Indonesia": "#FEF3C7"
+      },
+      "points": [
+        {
+          "id": "BKK",
+          "lon": 100.60,
+          "lat": 13.80,
+          "color": "#0F172A",
+          "label": "BKK / DMK",
+          "sub": "Origin (Bangkok)",
+          "align": "end",
+          "dx": -12,
+          "dy": -18
+        },
+        {
+          "id": "VTE",
+          "lon": 102.563,
+          "lat": 17.988,
+          "color": "#D97706",
+          "label": "Laos (VTE)",
+          "sub": "$210 ($170+$40 VOA)",
+          "align": "start",
+          "dx": 12,
+          "dy": -16,
+          "border": "#D97706"
+        },
+        {
+          "id": "KTI",
+          "lon": 104.93,
+          "lat": 11.42,
+          "color": "#D97706",
+          "label": "Cambodia (KTI)",
+          "sub": "$198 ($168+$30 VOA)",
+          "align": "start",
+          "dx": 12,
+          "dy": -32,
+          "border": "#D97706"
+        },
+        {
+          "id": "PQC",
+          "lon": 103.993,
+          "lat": 10.170,
+          "color": "#4F46E5",
+          "label": "Phu Quoc (PQC) #1",
+          "sub": "$135 ($0 island exempt)",
+          "align": "start",
+          "dx": 14,
+          "dy": 6,
+          "border": "#4F46E5"
+        },
+        {
+          "id": "KUL",
+          "lon": 101.710,
+          "lat": 2.746,
+          "color": "#059669",
+          "label": "Malaysia (KUL) #2",
+          "sub": "$147 ($0 visa-free)",
+          "align": "end",
+          "dx": -12,
+          "dy": -16,
+          "border": "#059669"
+        },
+        {
+          "id": "SIN",
+          "lon": 103.991,
+          "lat": 1.364,
+          "color": "#0891B2",
+          "label": "Singapore (SIN)",
+          "sub": "$224 ($0 visa-free)",
+          "align": "start",
+          "dx": 12,
+          "dy": -16,
+          "border": "#0891B2"
+        },
+        {
+          "id": "CGK",
+          "lon": 106.656,
+          "lat": -6.126,
+          "color": "#B45309",
+          "label": "Indonesia (CGK)",
+          "sub": "$311 ($280+$31 VOA)",
+          "align": "start",
+          "dx": 12,
+          "dy": -18,
+          "border": "#B45309"
+        }
+      ],
+      "arcs": [
+        {
+          "from": "BKK",
+          "to": "VTE",
+          "color": "#D97706",
+          "width": 1.8,
+          "dashed": true,
+          "dy_curve": -6
+        },
+        {
+          "from": "BKK",
+          "to": "KTI",
+          "color": "#D97706",
+          "width": 1.9,
+          "dashed": true,
+          "dy_curve": -8
+        },
+        {
+          "from": "BKK",
+          "to": "PQC",
+          "color": "#4F46E5",
+          "width": 3.4,
+          "dy_curve": 6
+        },
+        {
+          "from": "BKK",
+          "to": "KUL",
+          "color": "#059669",
+          "width": 2.3,
+          "dashed": true,
+          "dy_curve": 8
+        },
+        {
+          "from": "BKK",
+          "to": "SIN",
+          "color": "#0891B2",
+          "width": 1.8,
+          "dashed": true,
+          "dy_curve": -8
+        },
+        {
+          "from": "BKK",
+          "to": "CGK",
+          "color": "#B45309",
+          "width": 1.7,
+          "dashed": true,
+          "dy_curve": 14
+        }
+      ],
+      "footnotes": [
+        "Phu Quoc (PQC) is 30d visa-free only on nonstop international flights; mainland Vietnam needs e-Visa. #7 Manila ($367) shown below."
+      ]
+    },
+    {
+      "title": "2. Selected 2-Night Getaway",
+      "subtitle": "BKK <-> PQC Nonstop (Dec 24-26) | $135 All-In",
+      "width": 736,
+      "height": 350,
+      "bounds": [97.5, 108.5, 8.0, 16.5],
+      "geojson": "scratch/ne_110m_countries.geojson",
+      "highlight_fills": {
+        "Thailand": "#DBEAFE",
+        "Cambodia": "#FEF3C7",
+        "Vietnam": "#D1FAE5"
+      },
+      "points": [
+        {
+          "id": "BKK",
+          "lon": 100.750,
+          "lat": 13.690,
+          "color": "#4F46E5",
+          "label": "BKK Suvarnabhumi",
+          "sub": "Out Thu 14:55 / Ret Sat 12:00",
+          "align": "end",
+          "dx": -12,
+          "dy": -16
+        },
+        {
+          "id": "PQC",
+          "lon": 103.993,
+          "lat": 10.170,
+          "color": "#059669",
+          "label": "PQC Phu Quoc",
+          "sub": "42h 25m stay ($0 Visa-Free)",
+          "align": "start",
+          "dx": 12,
+          "dy": -10
+        }
+      ],
+      "arcs": [
+        {
+          "from": "BKK",
+          "to": "PQC",
+          "color": "#4F46E5",
+          "width": 3.2,
+          "dy_curve": -38,
+          "arrow": "end",
+          "label": "Out Thu Dec 24 | VZ982",
+          "sub": "Thai Vietjet 14:55 -> 16:15 (1h 20m)",
+          "label_dx": 42,
+          "label_dy": -64
+        },
+        {
+          "from": "PQC",
+          "to": "BKK",
+          "color": "#059669",
+          "width": 3.2,
+          "dy_curve": 38,
+          "arrow": "end",
+          "label": "Ret Sat Dec 26 | 9G701",
+          "sub": "Sun PhuQuoc 10:40 -> 12:00 (1h 20m)",
+          "label_dx": -42,
+          "label_dy": 28
+        }
+      ],
+      "footnotes": [
+        "All times ICT (UTC+7). Verified on Google Flights: $135 Flightnetwork (sep. tickets) w/ 1 free carry-on ($153 separate OWs)."
+      ]
+    }
+  ],
+  "calendar": {
+    "title": "3. Next-Week Search Window & 2-Night Getaway",
+    "subtitle": "Sunday-first Dec 2026 calendar | Search window Dec 21-27",
+    "months": [
+      {
+        "year": 2026,
+        "month": 12,
+        "title": "DECEMBER 2026 (7-DAY SEARCH WINDOW)",
+        "days": {
+          "20": {
+            "pill": "Today",
+            "top": "Checked",
+            "bg": "#F1F5F9",
+            "border": "#94A3B8",
+            "pill_bg": "#E2E8F0",
+            "pill_fg": "#334155"
+          },
+          "21": {
+            "pill": "Window Open",
+            "bg": "#F8FAFC",
+            "border": "#CBD5E1",
+            "pill_bg": "#E2E8F0",
+            "pill_fg": "#475569"
+          },
+          "22": {
+            "pill": "VTE $210",
+            "top": "Alt #4",
+            "bg": "#FFFBEB",
+            "border": "#FDE68A",
+            "pill_bg": "#FEF3C7",
+            "pill_fg": "#92400E"
+          },
+          "23": {
+            "pill": "KTI $198",
+            "top": "Alt #3",
+            "bg": "#FFFBEB",
+            "border": "#FDE68A",
+            "pill_bg": "#FEF3C7",
+            "pill_fg": "#92400E"
+          },
+          "24": {
+            "pill": "BKK -> PQC",
+            "top": "14:55",
+            "bar": "VZ982 1h20m",
+            "bar_bg": "#4F46E5",
+            "bg": "#EEF2FF",
+            "border": "#4F46E5",
+            "pill_bg": "#4F46E5",
+            "pill_fg": "#FFFFFF",
+            "highlight": true
+          },
+          "25": {
+            "pill": "On Phu Quoc",
+            "top": "All day",
+            "bg": "#ECFDF5",
+            "border": "#6EE7B7",
+            "pill_bg": "#D1FAE5",
+            "pill_fg": "#065F46"
+          },
+          "26": {
+            "pill": "PQC -> BKK",
+            "top": "10:40",
+            "bar": "9G701 1h20m",
+            "bar_bg": "#059669",
+            "bg": "#ECFDF5",
+            "border": "#059669",
+            "pill_bg": "#059669",
+            "pill_fg": "#FFFFFF",
+            "highlight": true
+          },
+          "27": {
+            "pill": "Cutoff",
+            "bg": "#F8FAFC",
+            "border": "#CBD5E1",
+            "pill_bg": "#E2E8F0",
+            "pill_fg": "#475569"
+          }
+        }
+      }
+    ],
+    "checklist_title": "Constraint Check",
+    "checklist": [
+      {
+        "color": "#4F46E5",
+        "label": "<= 48h Limit:",
+        "text": "45h 05m total (Dec 24 14:55 -> Dec 26 12:00 ICT)"
+      },
+      {
+        "color": "#059669",
+        "label": "No Advance Visa:",
+        "text": "Phu Quoc grants 30d visa-free entry on nonstop international flights"
+      },
+      {
+        "color": "#D97706",
+        "label": "VOA Fees Priced In:",
+        "text": "Cambodia +$30, Indonesia +$31 (500k IDR), Laos +$40 USD cash"
+      },
+      {
+        "color": "#0891B2",
+        "label": "Verified Bags:",
+        "text": "All 7 finalists include 1 free carry-on (live-checked 2026-12-20)"
+      }
+    ]
+  },
+  "costs": {
+    "title": "4. All-In Trip Cost by Country",
+    "subtitle": "Airfare + entry/VOA fee USD, checked 2026-12-20",
+    "left_pad": 185,
+    "bar_width": 325,
+    "max_value": 400,
+    "legend": [
+      {
+        "color": "#4F46E5",
+        "label": "Lowest Airfare (Visa-Free)"
+      },
+      {
+        "color": "#0891B2",
+        "label": "Lowest Airfare (VOA)"
+      },
+      {
+        "color": "#F59E0B",
+        "label": "VOA Entry Fee"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Vietnam (PQC) $0",
+        "segments": [
+          {"label": "$135", "value": 135, "color": "#4F46E5"}
+        ],
+        "total_label": "$135",
+        "note": "45h 05m | #1 Winner"
+      },
+      {
+        "label": "Malaysia (KUL) $0",
+        "segments": [
+          {"label": "$147", "value": 147, "color": "#4F46E5"}
+        ],
+        "total_label": "$147",
+        "note": "35h 45m | $166 direct"
+      },
+      {
+        "label": "Cambodia (KTI) $30",
+        "segments": [
+          {"label": "$168", "value": 168, "color": "#0891B2"},
+          {"label": "$30", "value": 30, "color": "#F59E0B"}
+        ],
+        "total_label": "$198",
+        "note": "27h 25m | VOA $30"
+      },
+      {
+        "label": "Laos (VTE) $40",
+        "segments": [
+          {"label": "$170", "value": 170, "color": "#0891B2"},
+          {"label": "$40", "value": 40, "color": "#F59E0B"}
+        ],
+        "total_label": "$210",
+        "note": "26h 45m | $239 direct"
+      },
+      {
+        "label": "Singapore (SIN) $0",
+        "segments": [
+          {"label": "$224", "value": 224, "color": "#4F46E5"}
+        ],
+        "total_label": "$224",
+        "note": "47h 55m | $257 direct"
+      },
+      {
+        "label": "Indonesia (CGK) $31",
+        "segments": [
+          {"label": "$280", "value": 280, "color": "#0891B2"},
+          {"label": "$31", "value": 31, "color": "#F59E0B"}
+        ],
+        "total_label": "$311",
+        "note": "43h 10m | $332 direct"
+      },
+      {
+        "label": "Philippines (MNL) $0",
+        "segments": [
+          {"label": "$367", "value": 367, "color": "#4F46E5"}
+        ],
+        "total_label": "$367",
+        "note": "47h 00m | $460 direct"
+      }
+    ],
+    "footnote": "Checked 2026-12-20 w/ 1 free carry-on. Airline direct all-in: KUL $166, VTE $239, SIN $257, CGK $332, MNL $460 (PQC $153 via 2 OWs)."
+  },
+  "table": {
+    "title": "5. Verified Flight Breakdown",
+    "subtitle": "All 7 countries live-verified on Google Flights (Dec 21-27)",
+    "columns": [
+      "Country / Hub",
+      "Entry (US)",
+      "Dates & Elapsed",
+      "Carriers & Bags",
+      "Air",
+      "All-In"
+    ],
+    "rows": [
+      {
+        "cells": [
+          {"bold": "Vietnam (PQC)"},
+          {"badge": "30d Exempt", "bg": "#D1FAE5", "fg": "#065F46"},
+          "Dec 24-26 | 45h 05m",
+          "VZ982 + 9G701 (1 carry-on)",
+          "$135",
+          {"bold": "$135"}
+        ]
+      },
+      {
+        "cells": [
+          "Malaysia (KUL)",
+          {"badge": "90d Free", "bg": "#D1FAE5", "fg": "#065F46"},
+          "Dec 25-26 | 35h 45m",
+          "Thai Vietjet VZ680/683 (1 CO)",
+          "$147",
+          "$147"
+        ]
+      },
+      {
+        "cells": [
+          "Cambodia (KTI)",
+          {"badge": "VOA +$30", "bg": "#FEF3C7", "fg": "#92400E"},
+          "Dec 23-24 | 27h 25m",
+          "Thai Vietjet BKK-KTI (1 CO)",
+          "$168",
+          "$198"
+        ]
+      },
+      {
+        "cells": [
+          "Laos (VTE)",
+          {"badge": "VOA +$40", "bg": "#FEF3C7", "fg": "#92400E"},
+          "Dec 22-23 | 26h 45m",
+          "AirAsia FD1042/43 (1 CO)",
+          "$170",
+          "$210"
+        ]
+      },
+      {
+        "cells": [
+          "Singapore (SIN)",
+          {"badge": "90d Free", "bg": "#D1FAE5", "fg": "#065F46"},
+          "Dec 25-27 | 47h 55m",
+          "AirAsia FD351/356 (1 CO)",
+          "$224",
+          "$224"
+        ]
+      },
+      {
+        "cells": [
+          "Indonesia (CGK)",
+          {"badge": "VOA +$31", "bg": "#FEF3C7", "fg": "#92400E"},
+          "Dec 25-27 | 43h 10m",
+          "Thai Lion SL116/117 (1 CO)",
+          "$280",
+          "$311"
+        ]
+      },
+      {
+        "cells": [
+          "Philippines (MNL)",
+          {"badge": "30d Free", "bg": "#D1FAE5", "fg": "#065F46"},
+          "Dec 25-27 | 47h 00m",
+          "Cebu Pacific 5J864/863 (1 CO)",
+          "$367",
+          "$367"
+        ]
+      }
+    ]
+  }
+}

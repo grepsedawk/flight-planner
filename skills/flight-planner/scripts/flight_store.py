@@ -240,7 +240,12 @@ def parse_google_flights_item(
     if route_idx is None or not origin or not dest:
         return None
 
-    prices = [int(m.replace(",", "")) for p in parts for m in re.findall(r"\$([0-9,]+)", p)]
+    prices = []
+    for p in parts:
+        for m in re.finditer(r"(\+)?\s*\$([0-9,]+)", p):
+            if m.group(1):
+                continue
+            prices.append(int(m.group(2).replace(",", "")))
     if not prices:
         return None
     price_usd = prices[-1]

@@ -81,6 +81,57 @@ class FlightStoreTests(unittest.TestCase):
         self.assertEqual(json.loads(row2["via_airports"]), ["LHR", "LGW"])
         self.assertEqual(row2["price_usd"], 410)
 
+    def test_parse_ignores_addon_dollar_amounts(self) -> None:
+        addon = (
+            "8:00 AM | \u2013 | 10:30 AM | Delta | 2 hr 30 min | "
+            "JFK\u2013BOS | Nonstop | $119 | carry-on +$35"
+        )
+        row = fs.parse_google_flights_item(addon, "2027-07-01", "economy", "2026-12-20", None)
+        self.assertIsNotNone(row)
+        assert row is not None
+        self.assertEqual(row["price_usd"], 119)
+
+        spaced = (
+            "8:00 AM | \u2013 | 10:30 AM | Delta | 2 hr 30 min | "
+            "JFK\u2013BOS | Nonstop | $119 + $35"
+        )
+        spaced_row = fs.parse_google_flights_item(spaced, "2027-07-01", "economy", "2026-12-20", None)
+        self.assertIsNotNone(spaced_row)
+        assert spaced_row is not None
+        self.assertEqual(spaced_row["price_usd"], 119)
+
+        round_trip = (
+            "5:30 PM | \u2013 | 7:15 AM+1 | Iberia | 7 hr 45 min | "
+            "JFK\u2013BCN | Nonstop | $790 round trip"
+        )
+        rt = fs.parse_google_flights_item(round_trip, "2027-07-01", "economy", "2026-12-20", None)
+        self.assertIsNotNone(rt)
+        assert rt is not None
+        self.assertEqual(rt["price_usd"], 790)
+
+        fs.upsert_flights(self.conn, [
+            row,
+            {
+                "source": "test",
+                "origin": "JFK",
+                "destination": "BOS",
+                "dep_date": "2027-07-01",
+                "dep_time": "09:00",
+                "arr_date": "2027-07-01",
+                "arr_time": "10:20",
+                "duration_min": 80,
+                "stops": 0,
+                "carriers": "JetBlue",
+                "cabin": "economy",
+                "price_usd": 90,
+            },
+        ])
+        ranked = fs.find_weighted_paths(
+            self.conn, origin="JFK", targets=("BOS",), max_price=500, sort_by="price",
+        )
+        self.assertEqual([p["legs"][0]["carriers"] for p in ranked], ["JetBlue", "Delta"])
+        self.assertEqual([p["total_usd"] for p in ranked], [90, 119])
+
     def test_ingest_batches_and_export_audit(self) -> None:
         ssr_path = self.tmp_dir / "ssr.json"
         ssr_path.write_text(json.dumps([

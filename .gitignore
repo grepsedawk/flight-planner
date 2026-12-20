@@ -10,3 +10,8 @@ scratch/
 *.png
 !docs/*.png
 *.html
+/.idea/inspectionProfiles/profiles_settings.xml
+/.idea/vcs.xml
+/.idea/workspace.xml
+/FIX.md
+.serena

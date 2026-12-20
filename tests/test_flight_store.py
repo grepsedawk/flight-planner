@@ -316,6 +316,97 @@ class FlightStoreTests(unittest.TestCase):
         self.assertEqual(p["legs"][1]["dep_time"], "14:00")
         self.assertEqual(p["legs"][2]["dep_time"], "17:45")
 
+    def test_dijkstra_ground_cycles_and_limits(self) -> None:
+        fs.upsert_flights(self.conn, [
+            {
+                "source": "test",
+                "origin": "JFK",
+                "destination": "BCN",
+                "dep_date": "2027-07-01",
+                "dep_time": "18:00",
+                "arr_date": "2027-07-02",
+                "arr_time": "08:00",
+                "duration_min": 420,
+                "stops": 0,
+                "carriers": "TestAir",
+                "cabin": "economy",
+                "price_usd": 300,
+            }
+        ], "2026-12-20")
+        fs.upsert_ground_legs(self.conn, [
+            {
+                "operator": "Free Shuttle A",
+                "origin": "BCN",
+                "destination": "HUB_A",
+                "duration_min": 20,
+                "price_usd": 0.0,
+                "buffer_min": 10,
+                "intl_buffer_min": 45,
+                "schedule_json": {"mode": "on_demand"},
+            },
+            {
+                "operator": "Free Shuttle B",
+                "origin": "HUB_A",
+                "destination": "BCN",
+                "duration_min": 20,
+                "price_usd": 0.0,
+                "buffer_min": 10,
+                "intl_buffer_min": 45,
+                "schedule_json": {"mode": "on_demand"},
+            },
+        ], "2026-12-20")
+
+        self.assertEqual(
+            fs.find_dijkstra_paths(self.conn, origin="JFK", targets=("NOWHERE",), max_price=1000),
+            [],
+        )
+
+        self.conn.execute("DELETE FROM ground_legs")
+        fs.upsert_ground_legs(self.conn, [
+            {
+                "operator": "Paid Shuttle A",
+                "origin": "BCN",
+                "destination": "HUB_A",
+                "duration_min": 20,
+                "price_usd": 5.0,
+                "buffer_min": 10,
+                "intl_buffer_min": 45,
+                "schedule_json": {"mode": "on_demand"},
+            },
+            {
+                "operator": "Paid Shuttle B",
+                "origin": "HUB_A",
+                "destination": "BCN",
+                "duration_min": 20,
+                "price_usd": 5.0,
+                "buffer_min": 10,
+                "intl_buffer_min": 45,
+                "schedule_json": {"mode": "on_demand"},
+            },
+            {
+                "operator": "Local Bus",
+                "origin": "HUB_A",
+                "destination": "DEST",
+                "duration_min": 15,
+                "price_usd": 10.0,
+                "buffer_min": 10,
+                "intl_buffer_min": 45,
+                "schedule_json": {"mode": "on_demand"},
+            },
+        ], "2026-12-20")
+
+        paths = fs.find_dijkstra_paths(self.conn, origin="JFK", targets=("DEST",), max_price=1000, limit=5)
+        self.assertEqual(len(paths), 1)
+        legs = paths[0]["legs"]
+        self.assertEqual([(l["origin"], l["destination"]) for l in legs], [("JFK", "BCN"), ("BCN", "HUB_A"), ("HUB_A", "DEST")])
+        self.assertEqual((legs[1]["dep_time"], legs[1]["arr_time"]), ("08:45", "09:05"))
+        self.assertEqual((legs[2]["dep_time"], legs[2]["arr_time"]), ("09:15", "09:30"))
+
+        self.assertEqual(
+            fs.find_dijkstra_paths(self.conn, origin="JFK", targets=("DEST",), max_ground_legs=1, max_price=1000),
+            [],
+        )
+
     def test_find_round_trips_with_bag_fees(self) -> None:
         fs.upsert_baggage_rules(self.conn, [
             {"carrier": "BudgetAir", "carryon_included": 0, "carryon_est_usd": 30.0, "checked_included": 0, "checked_est_usd": 50.0},

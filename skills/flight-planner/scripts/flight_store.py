@@ -1083,6 +1083,7 @@ def find_dijkstra_paths(
     targets: tuple[str, ...],
     max_price: int = 1500,
     max_air_legs: int = 3,
+    max_ground_legs: int = 4,
     cabin: str = "economy",
     mixed_cabin: str | None = None,
     min_connect_hours: float = 3.0,
@@ -1190,6 +1191,8 @@ def find_dijkstra_paths(
             continue
         bucket_counts[bucket] = bucket_counts.get(bucket, 0) + 1
 
+        visited = {e["origin"] for e in path} | {e["destination"] for e in path}
+
         if is_air_node and air_used < max_air_legs:
             next_origins = [node]
             if allow_metro_transfer:
@@ -1198,7 +1201,7 @@ def find_dijkstra_paths(
                 metro_tx = ap2 != node
                 req_gap_h = max(min_connect_hours, 5.0) if metro_tx else min_connect_hours
                 for nxt in air_by_orig.get(ap2, []):
-                    if nxt["destination"] == origin:
+                    if nxt["destination"] in visited:
                         continue
                     if mixed_cabin and nxt["cabin"] != mixed_cabin:
                         continue
@@ -1232,37 +1235,40 @@ def find_dijkstra_paths(
                         (new_prio, new_score, counter, air_used + 1, nxt["destination"], arr2.isoformat(), new_min, path + (edge,), True, all_bags_known and bag_known),
                     )
 
-        prev_air = next((e for e in reversed(path) if e["kind"] == "air"), None)
-        intl_arr = bool(prev_air and (prev_air.get("duration_min") or 0) >= 300)
-        for gleg in ground_by_orig.get(node, []):
-            for dep_g, arr_g, fare_g, label_g in _next_ground_options(gleg, cur_dt, intl_arr):
-                if latest_arr_dt and arr_g > latest_arr_dt:
+        ground_used = sum(1 for e in path if e["kind"] == "ground")
+        if ground_used < max_ground_legs:
+            intl_arr = bool(is_air_node and (path[-1].get("duration_min") or 0) >= 300)
+            for gleg in ground_by_orig.get(node, []):
+                if gleg["destination"] in visited:
                     continue
-                new_usd = cur_usd + fare_g
-                if new_usd > max_price:
-                    continue
-                added_min = max(0, int((arr_g - cur_dt).total_seconds() // 60))
-                new_min = total_min + added_min
-                new_score = score + fare_g + usd_per_hour * (added_min / 60.0)
-                new_prio = new_usd + 1e-4 * new_min if sort_by == "price" else new_score
-                edge = {
-                    "kind": "ground",
-                    "operator": label_g,
-                    "origin": gleg["origin"],
-                    "destination": gleg["destination"],
-                    "dep_date": dep_g.date().isoformat(),
-                    "dep_time": dep_g.strftime("%H:%M"),
-                    "arr_date": arr_g.date().isoformat(),
-                    "arr_time": arr_g.strftime("%H:%M"),
-                    "duration_min": gleg["duration_min"],
-                    "price_usd": fare_g,
-                    "bag_fee_usd": 0.0,
-                }
-                counter += 1
-                heapq.heappush(
-                    pq,
-                    (new_prio, new_score, counter, air_used, gleg["destination"], arr_g.isoformat(), new_min, path + (edge,), False, all_bags_known),
-                )
+                for dep_g, arr_g, fare_g, label_g in _next_ground_options(gleg, cur_dt, intl_arr):
+                    if latest_arr_dt and arr_g > latest_arr_dt:
+                        continue
+                    new_usd = cur_usd + fare_g
+                    if new_usd > max_price:
+                        continue
+                    added_min = max(0, int((arr_g - cur_dt).total_seconds() // 60))
+                    new_min = total_min + added_min
+                    new_score = score + fare_g + usd_per_hour * (added_min / 60.0)
+                    new_prio = new_usd + 1e-4 * new_min if sort_by == "price" else new_score
+                    edge = {
+                        "kind": "ground",
+                        "operator": label_g,
+                        "origin": gleg["origin"],
+                        "destination": gleg["destination"],
+                        "dep_date": dep_g.date().isoformat(),
+                        "dep_time": dep_g.strftime("%H:%M"),
+                        "arr_date": arr_g.date().isoformat(),
+                        "arr_time": arr_g.strftime("%H:%M"),
+                        "duration_min": gleg["duration_min"],
+                        "price_usd": fare_g,
+                        "bag_fee_usd": 0.0,
+                    }
+                    counter += 1
+                    heapq.heappush(
+                        pq,
+                        (new_prio, new_score, counter, air_used, gleg["destination"], arr_g.isoformat(), new_min, path + (edge,), False, all_bags_known),
+                    )
 
     return results
 
@@ -1369,6 +1375,7 @@ def main() -> None:
     rte = sub.add_parser("route", help="Run time-expanded Dijkstra air+ground routing")
     _add_filter_args(rte)
     rte.add_argument("--max-air-legs", type=int, default=3)
+    rte.add_argument("--max-ground-legs", type=int, default=4)
     rte.add_argument("--latest-arrival", default=None)
     rte.add_argument("--bags", choices=["none", "carryon", "checked"], default="none")
 
@@ -1452,6 +1459,7 @@ def main() -> None:
             targets=targets,
             max_price=args.max_price,
             max_air_legs=args.max_air_legs,
+            max_ground_legs=args.max_ground_legs,
             cabin=args.cabin,
             mixed_cabin=args.mixed_cabin,
             min_connect_hours=args.min_connect_hours,

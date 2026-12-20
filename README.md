@@ -33,7 +33,16 @@ The picture is drawn from [`docs/example-spec.json`](docs/example-spec.json).
 
 ## Install
 
-### As an agent skill (recommended)
+### Claude Code (recommended)
+
+Claude Code installs it straight from GitHub. Inside Claude Code, run:
+
+```
+/plugin marketplace add grepsedawk/flight-planner
+/plugin install flight-planner@flight-planner
+```
+
+### Other agents (Antigravity, and anything that reads Agent Skills)
 
 Clone the repo and link the skill folder into your agent's skills directory:
 
@@ -44,12 +53,6 @@ ln -s "$PWD/flight-planner/skills/flight-planner" ~/.agents/skills/flight-planne
 ```
 
 You can also copy `skills/flight-planner/` into one project's `.agents/skills/` folder.
-
-For Claude Code, you can install it as a plugin instead:
-
-```sh
-claude --plugin-dir /path/to/flight-planner
-```
 
 Then ask your agent something like: "Plan a trip from JFK to Barcelona, July 2 to July 12, carry-on only, under $1,200." The skill walks the agent through the steps below.
 
